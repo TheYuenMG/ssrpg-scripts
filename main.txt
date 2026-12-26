@@ -20,23 +20,63 @@ import UI/MindstoneButton
     equipR *0 shield
   equip @item.right@
 
-?loc = deadwood
-  ?hp < 7
+// *** Helper Functions ***
+func range(number, min, max)
+  return number >= min & number <= max
+
+func usable(ability)
+  return item.CanActivate() &
+  ^item.GetCooldown(ability) <= 0
+
+func usable_polearm(ability)
+  var equipment
+  ?ability = "bardiche"
+    equipment = "bardiche"
+  :?ability = "heavy_hammer"
+    equipment = "heavy hammer"
+  return usable(ability) |
+  ^item.right = equipment &
+  ^item.right.state = 2
+
+// *** Deadwood Canyon ***
+?loc = Deadwood
+  ?foe.distance < 20 & item.CanActivate() &
+  ^item.potion = experience
     activate potion
 
-  equipL sword
-  equipR shield
-  ?foe = mosquito
-    equip crossbow
-
-  ?harvest.distance < 10
+  :?harvest.distance < 10
     equip hatchet
+    ?usable("hatchet")
+      activate right
 
-  ?foe ! boss & foe.distance > 8
-    equipL ouroboros
+  :?foe.distance > 20
+    equipL triskelion
+    ?pickup.distance < 15
+      equipR star
+    :
+      equip compound shield
 
-  ?pickup.distance < 10
-    equipL star
+  :?foe = "phase"
+    ?foe.distance < 10 &
+    ^usable_polearm("bardiche")
+      equip bardiche
+      activate right
+    :?range(foe.distance, 11, 16) &
+    ^usable("dash")
+      equip dashing shield
+    :?foe.hp < foe.maxhp * 0.1
+      equipL experience
+      equipR fire sword
+    :
+      equipL vigor sword
+      equip compound shield
+
+  :
+    equipL experience
+    ?foe = immune_to_ranged
+      equipR vigor sword
+    :
+      equipR vigor wand
 
 // *** Treasure Counter ***
 var current = item.GetTreasureCount()
