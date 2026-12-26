@@ -5,6 +5,8 @@
 // StoneStoryRPG.com/stonescript
 // -Bezerra, the Sage
 
+// *** Community Scripts ***
+import UI/FoeStateTracker
 import UI/MindstoneButton
 
 // *** Attack Animation Cancelling ***
