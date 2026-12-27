@@ -79,8 +79,10 @@ func usable_polearm(ability)
       equipR vigor wand
 
 // *** Treasure Counter ***
-var current = item.GetTreasureCount()
-var maximum = item.GetTreasureLimit()
+var current
+var maximum 
+current = item.GetTreasureCount()
+maximum = item.GetTreasureLimit()
 
 >`0,2,@current@/@maximum@ Treasures
 ?current >= maximum
