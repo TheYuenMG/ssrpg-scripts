@@ -40,7 +40,7 @@ func usable_polearm(ability)
 
 // *** Rocky Plateau ***
 ?loc = Rocky
-  ?harvest.distance < 10
+  ?harvest.distance < 5
     equip shovel
     ?usable("shovel")
       activate right
@@ -79,6 +79,9 @@ func usable_polearm(ability)
     ^usable("mind")
       equipL mind
       equip compound shield
+    :?foe.distance < 10 & item.CanActivate() &
+    ^item.potion = berserk
+      activate potion
     :?foe.armor > 0
       equip heavy hammer
       ?foe.distance < 10 &
