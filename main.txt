@@ -38,8 +38,60 @@ func usable_polearm(ability)
   ^item.right = equipment &
   ^item.right.state = 2
 
+// *** Rocky Plateau ***
+?loc = Rocky
+  ?harvest.distance < 10
+    equip shovel
+    ?usable("shovel")
+      activate right
+
+  :?foe.distance > 20
+    equipL triskelion
+    ?pickup.distance < 15
+      equipR star
+    :
+      equip compound shield
+
+  :?foe = phase1
+    ?hp < maxhp
+      equipL vigor sword
+    :
+      equipL fire sword
+    equip compound shield
+
+  :?foe = phase2
+    var element = stone
+    ?foe = poison
+      element = ice
+    :?foe = vigor
+      element = poison
+    :?foe = aether
+      element = vigor
+    :?foe = fire
+      element = aether
+    :?foe = ice
+      element = fire
+    equipL @element@ sword
+    equip compound shield
+
+  :?foe = phase3
+    ?foe.state = 115 & foe.time >= 60 &
+    ^usable("mind")
+      equipL mind
+      equip compound shield
+    :?foe.armor > 0
+      equip heavy hammer
+      ?foe.distance < 10 &
+      ^usable_polearm("heavy_hammer")
+        activate right
+    :
+      equip bardiche
+      ?foe.distance < 10 &
+      ^usable_polearm("bardiche")
+        activate right
+
 // *** Deadwood Canyon ***
-?loc = Deadwood
+:?loc = Deadwood
   ?foe.distance < 20 & item.CanActivate() &
   ^item.potion = experience
     activate potion
@@ -80,7 +132,7 @@ func usable_polearm(ability)
 
 // *** Treasure Counter ***
 var current
-var maximum 
+var maximum
 current = item.GetTreasureCount()
 maximum = item.GetTreasureLimit()
 
